@@ -25,8 +25,6 @@ public class SignUpRequestDto {
     @Pattern(regexp = "^(\\+91)?[6-9][0-9]{9}$", message = "Invalid Indian mobile number")
     private String phoneNo;
 
-    @NotNull(message = "DOB is required")
-    @Past(message = "DOB should be in Past")
     private LocalDate dob;
 
     @NotBlank(message = "Username is required")
@@ -34,7 +32,7 @@ public class SignUpRequestDto {
     private String username;
 
     @NotBlank(message = "Password is required")
-    @Size(min = 6, max = 200)
+    @Size(min = 6, max = 250)
     private String password;
 
 }
