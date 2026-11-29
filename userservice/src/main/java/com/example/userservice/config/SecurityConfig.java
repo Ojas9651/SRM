@@ -28,7 +28,10 @@ public class SecurityConfig {
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(authorize ->
-                        authorize.requestMatchers("/auth/login")
+                        authorize.requestMatchers("/auth/login",
+                                        "/api/srm/signup",
+                                        "/api/srm/signup/verify",
+                                        "/error")
                                 .permitAll()
                                 .anyRequest().authenticated());
         return http.build();
