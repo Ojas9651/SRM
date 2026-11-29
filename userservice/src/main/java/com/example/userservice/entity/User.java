@@ -1,10 +1,6 @@
 package com.example.userservice.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -25,34 +21,30 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
+    @Column(nullable = false, length = 50)
     private String name;
 
-    @NotBlank
-    @Email
+    @Column(unique = true, nullable = false, length = 150)
     private String email;
 
-    @NotBlank
-    @Size(min = 10, max = 14)
+    @Column(unique = true, nullable = false, length = 15)
     private String phoneNo;
 
-    @NotNull
     private LocalDate dob;
 
-    @NotBlank
-    @Size(min = 10, max = 50)
+    @Column(unique = true, nullable = false, length = 50)
     private String username;
 
-    @NotBlank
+    @Column(nullable = false, length = 250)
     private String password;
 
-    @NotNull
+    @Column(nullable = false)
     private boolean isSoftDeleted;
 
-    @NotNull
+    @Column(nullable = false)
     private boolean isBanned;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
 
