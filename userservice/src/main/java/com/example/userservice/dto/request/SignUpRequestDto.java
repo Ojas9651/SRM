@@ -25,6 +25,7 @@ public class SignUpRequestDto {
     @Pattern(regexp = "^(\\+91)?[6-9][0-9]{9}$", message = "Invalid Indian mobile number")
     private String phoneNo;
 
+    @Past(message = "DOB should be in past")
     private LocalDate dob;
 
     @NotBlank(message = "Username is required")
